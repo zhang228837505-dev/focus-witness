@@ -1,0 +1,272 @@
+[
+  {
+    "change": "steady",
+    "mode": "node",
+    "close": "Escape",
+    "want": "elm",
+    "focus": "elm",
+    "enter": "elm",
+    "pass": true
+  },
+  {
+    "change": "steady",
+    "mode": "node",
+    "close": "Enter",
+    "want": "elm",
+    "focus": "elm",
+    "enter": "elm",
+    "pass": true
+  },
+  {
+    "change": "steady",
+    "mode": "first",
+    "close": "Escape",
+    "want": "elm",
+    "focus": "ash",
+    "enter": "ash",
+    "pass": false
+  },
+  {
+    "change": "steady",
+    "mode": "first",
+    "close": "Enter",
+    "want": "elm",
+    "focus": "ash",
+    "enter": "ash",
+    "pass": false
+  },
+  {
+    "change": "steady",
+    "mode": "key",
+    "close": "Escape",
+    "want": "elm",
+    "focus": "elm",
+    "enter": "elm",
+    "pass": true
+  },
+  {
+    "change": "steady",
+    "mode": "key",
+    "close": "Enter",
+    "want": "elm",
+    "focus": "elm",
+    "enter": "elm",
+    "pass": true
+  },
+  {
+    "change": "redraw",
+    "mode": "node",
+    "close": "Escape",
+    "want": "elm",
+    "focus": "body",
+    "enter": "none",
+    "pass": false
+  },
+  {
+    "change": "redraw",
+    "mode": "node",
+    "close": "Enter",
+    "want": "elm",
+    "focus": "body",
+    "enter": "none",
+    "pass": false
+  },
+  {
+    "change": "redraw",
+    "mode": "first",
+    "close": "Escape",
+    "want": "elm",
+    "focus": "ash",
+    "enter": "ash",
+    "pass": false
+  },
+  {
+    "change": "redraw",
+    "mode": "first",
+    "close": "Enter",
+    "want": "elm",
+    "focus": "ash",
+    "enter": "ash",
+    "pass": false
+  },
+  {
+    "change": "redraw",
+    "mode": "key",
+    "close": "Escape",
+    "want": "elm",
+    "focus": "elm",
+    "enter": "elm",
+    "pass": true
+  },
+  {
+    "change": "redraw",
+    "mode": "key",
+    "close": "Enter",
+    "want": "elm",
+    "focus": "elm",
+    "enter": "elm",
+    "pass": true
+  },
+  {
+    "change": "recycle",
+    "mode": "node",
+    "close": "Escape",
+    "want": "elm",
+    "focus": "oak",
+    "enter": "oak",
+    "pass": false
+  },
+  {
+    "change": "recycle",
+    "mode": "node",
+    "close": "Enter",
+    "want": "elm",
+    "focus": "oak",
+    "enter": "oak",
+    "pass": false
+  },
+  {
+    "change": "recycle",
+    "mode": "first",
+    "close": "Escape",
+    "want": "elm",
+    "focus": "elm",
+    "enter": "elm",
+    "pass": true
+  },
+  {
+    "change": "recycle",
+    "mode": "first",
+    "close": "Enter",
+    "want": "elm",
+    "focus": "elm",
+    "enter": "elm",
+    "pass": true
+  },
+  {
+    "change": "recycle",
+    "mode": "key",
+    "close": "Escape",
+    "want": "elm",
+    "focus": "elm",
+    "enter": "elm",
+    "pass": true
+  },
+  {
+    "change": "recycle",
+    "mode": "key",
+    "close": "Enter",
+    "want": "elm",
+    "focus": "elm",
+    "enter": "elm",
+    "pass": true
+  },
+  {
+    "change": "gone",
+    "mode": "node",
+    "close": "Escape",
+    "want": "all",
+    "focus": "body",
+    "enter": "none",
+    "pass": false
+  },
+  {
+    "change": "gone",
+    "mode": "node",
+    "close": "Enter",
+    "want": "all",
+    "focus": "body",
+    "enter": "none",
+    "pass": false
+  },
+  {
+    "change": "gone",
+    "mode": "first",
+    "close": "Escape",
+    "want": "all",
+    "focus": "ash",
+    "enter": "ash",
+    "pass": false
+  },
+  {
+    "change": "gone",
+    "mode": "first",
+    "close": "Enter",
+    "want": "all",
+    "focus": "ash",
+    "enter": "ash",
+    "pass": false
+  },
+  {
+    "change": "gone",
+    "mode": "key",
+    "close": "Escape",
+    "want": "all",
+    "focus": "all",
+    "enter": "all",
+    "pass": true
+  },
+  {
+    "change": "gone",
+    "mode": "key",
+    "close": "Enter",
+    "want": "all",
+    "focus": "all",
+    "enter": "all",
+    "pass": true
+  },
+  {
+    "change": "blocked",
+    "mode": "node",
+    "close": "Escape",
+    "want": "all",
+    "focus": "body",
+    "enter": "none",
+    "pass": false
+  },
+  {
+    "change": "blocked",
+    "mode": "node",
+    "close": "Enter",
+    "want": "all",
+    "focus": "body",
+    "enter": "none",
+    "pass": false
+  },
+  {
+    "change": "blocked",
+    "mode": "first",
+    "close": "Escape",
+    "want": "all",
+    "focus": "ash",
+    "enter": "ash",
+    "pass": false
+  },
+  {
+    "change": "blocked",
+    "mode": "first",
+    "close": "Enter",
+    "want": "all",
+    "focus": "ash",
+    "enter": "ash",
+    "pass": false
+  },
+  {
+    "change": "blocked",
+    "mode": "key",
+    "close": "Escape",
+    "want": "all",
+    "focus": "all",
+    "enter": "all",
+    "pass": true
+  },
+  {
+    "change": "blocked",
+    "mode": "key",
+    "close": "Enter",
+    "want": "all",
+    "focus": "all",
+    "enter": "all",
+    "pass": true
+  }
+]

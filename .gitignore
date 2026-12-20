@@ -1,0 +1,4 @@
+node_modules/
+rebuilt/
+.DS_Store
+*.log

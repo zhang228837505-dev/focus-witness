@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Dispatch desk · synthetic fixture</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing:border-box }
+  body { font: 1rem/1.5 system-ui; margin: 5vh auto; padding: 0 1.2rem; max-width:42rem; background:#f6f5f0; color:#192432 }
+  small { font: bold .8rem monospace; letter-spacing:.09em; color:#07615c }
+  h1,h2 { margin:.4rem 0; line-height:1.1 }
+  h1 { font-size:clamp(2rem,8vw,3.4rem); letter-spacing:-.05em }
+  form { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; margin-block:1.6rem }
+  label { font-weight:600; font-size:.9rem }
+  button,select { color:inherit; font:inherit; background:white; border:1px solid #89918f; border-radius:.45rem; padding:.75rem }
+  button { cursor:pointer }
+  select { display:block; margin-top:.35rem; width:100% }
+  button:hover { background:#e7eeea }
+  :focus-visible { outline:3px solid #284cdc; outline-offset:2px }
+  section { display:grid; grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr)); gap:.65rem; margin:.9rem 0 1rem }
+  section button { padding:1.4rem .5rem }
+  button:disabled { opacity:.55 }
+  #close,#orders { color:white; background:#07615c; border-color:#07615c }
+  dialog { color:inherit; border:none; padding:1.5rem; border-radius:.7rem; max-width:90vw }
+  dialog::backdrop { background:#14262a85 }
+  output { display:block; font:1rem/1.6 monospace; padding:.8rem 0; border-top:1px dashed #89918f }
+  #reset { float:right }
+</style>
+<main>
+<small>FOCUS WITNESS / SYNTHETIC DATA</small>
+<h1>Dispatch desk</h1>
+<p>Choose <strong>View elm</strong>. The list will change behind the dialog.
+Press <kbd>Escape</kbd>, then <kbd>Enter</kbd> without moving focus. Which order opens?</p>
+<form>
+<label>Where should focus return?
+<select id="strategy">
+  <option value="node">Original button</option>
+  <option value="first">First row</option>
+  <option value="key">Match order ID</option>
+</select></label>
+<label>Background change
+<select id="change">
+  <option value="recycle">Recycle rows</option>
+  <option value="redraw">Replace buttons</option>
+  <option value="blocked">Disable selected</option>
+  <option value="gone">Remove selected</option>
+  <option value="steady">No change</option>
+</select></label>
+</form>
+<button type="button" id="reset">Reset</button>
+<button id="orders">All orders</button>
+<section aria-label="Order details"></section>
+<output aria-live="polite"></output>
+<p>Expected for this fixture: return to the same order if available, otherwise choose All orders. Change either setting to start again.</p>
+</main>
+<dialog aria-labelledby="title"><h2 id="title"></h2><p>Press Escape to close.</p>
+  <button autofocus id="close">Close</button>
+</dialog>
+<script>
+const list = document.querySelector('section')
+const dialog = document.querySelector('dialog')
+const all = document.querySelector('#orders')
+let intent, opener
+const ids = ['ash', 'elm', 'oak']
+function label(button, id) {
+  button.dataset.order = id
+  button.textContent = 'View ' + id
+}
+function draw(keys) {
+  list.replaceChildren(...keys.map(key => {
+    const button = document.createElement('button')
+    label(button, key)
+    return button
+  }))
+}
+const strategy = document.querySelector('#strategy')
+const change = document.querySelector('#change')
+const output = document.querySelector('output')
+function reset() {
+  window.activated = []
+  draw(ids)
+  output.textContent = 'Opened: —'
+}
+function record(id) {
+  window.activated.push(id)
+  output.textContent = 'Opened: ' + window.activated.join(' → ')
+}
+document.querySelector('#reset').onclick = reset
+strategy.onchange = change.onchange = reset
+reset()
+all.onclick = () => record('all')
+list.onclick = ({target}) => {
+  if (!target.dataset.order) return
+  opener = target
+  intent = target.dataset.order
+  record(intent)
+  document.querySelector('#title').textContent = 'Order ' + intent
+  dialog.showModal()
+  if (window.activated.length === 1) refreshList(change.value)
+}
+// A background refresh can replace nodes, rebind their data, or remove an order.
+function refreshList(kind) {
+  switch (kind) {
+    case 'steady': return
+    case 'redraw': return draw(ids)
+    case 'recycle':
+      return ['elm','oak','ash'].forEach((id, i) => label(list.children[i], id))
+    case 'gone': return draw(['ash','oak'])
+    case 'blocked': opener.disabled = true; return
+    default: throw Error(kind)
+  }
+}
+function dismiss() {
+  dialog.close()
+  const current = [...list.children].find(button => button.dataset.order === intent)
+  if (strategy.value === 'node') opener.focus()
+  else if (strategy.value === 'first') list.firstElementChild.focus()
+  else if (strategy.value === 'key') (current && !current.disabled ? current : all).focus()
+  else throw Error('Unknown strategy')
+}
+dialog.oncancel = event => { event.preventDefault(); dismiss() }
+document.querySelector('#close').onclick = dismiss
+</script>
+</html>

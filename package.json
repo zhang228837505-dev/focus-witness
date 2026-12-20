@@ -1,0 +1,20 @@
+{
+  "name": "focus-witness",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "node replay.mjs",
+    "build": "node evidence.mjs build",
+    "check": "node evidence.mjs check"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2",
+    "playwright-core": "1.57.0"
+  }
+}
